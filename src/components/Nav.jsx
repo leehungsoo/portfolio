@@ -27,7 +27,7 @@ export default function Nav() {
       <nav aria-label="주 메뉴">
         {sections.map(({ id, label }) => (
           <a key={id} href={`#${id}`} aria-current={active === id ? 'true' : undefined}>
-            <span>{label}</span>
+            {label}
           </a>
         ))}
       </nav>

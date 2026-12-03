@@ -1,14 +1,14 @@
 import { useRef, useState } from 'react'
-import { projects, roles } from '../data.js'
-import RoleIcon from './RoleIcon.jsx'
+import { projects } from '../data.js'
+
+const planetStyle = ([light, dark]) => ({ '--light': light, '--dark': dark })
 
 export default function Roster() {
   const [index, setIndex] = useState(0)
   const tabs = useRef([])
   const project = projects[index]
-  const role = roles[project.role]
 
-  // 방향키로 카드 이동
+  // 방향키로 행성 이동
   function onKeyDown(event) {
     const last = projects.length - 1
     const next = {
@@ -24,42 +24,10 @@ export default function Roster() {
   }
 
   return (
-    <section id="projects" className="section roster">
-      <h2>프로젝트 선택</h2>
+    <section id="projects" className="section">
+      <h2>탐사한 프로젝트</h2>
 
-      <article
-        key={project.id}
-        className="detail"
-        id="project-panel"
-        role="tabpanel"
-        aria-labelledby={`tab-${project.id}`}
-        style={{ '--role': role.color }}
-      >
-        <div>
-          <p className="detail-role"><RoleIcon role={project.role} />{role.label}</p>
-          <h3>{project.title}</h3>
-          <p className="detail-summary">{project.summary}</p>
-          <ul className="chips" aria-label="사용 기술">
-            {project.stack.map((item) => <li key={item}>{item}</li>)}
-          </ul>
-          <a className="btn btn-primary" href={project.link} target="_blank" rel="noreferrer">
-            <span>GitHub에서 보기</span>
-          </a>
-        </div>
-        <dl className="stats">
-          {Object.entries(project.stats).map(([name, value]) => (
-            <div key={name}>
-              <dt>{name}</dt>
-              <dd>
-                <span className="bar"><span style={{ width: `${value}%` }} /></span>
-                {value}
-              </dd>
-            </div>
-          ))}
-        </dl>
-      </article>
-
-      <div className="cards" role="tablist" aria-label="프로젝트 목록" onKeyDown={onKeyDown}>
+      <div className="orbit" role="tablist" aria-label="프로젝트 목록" onKeyDown={onKeyDown}>
         {projects.map((item, i) => (
           <button
             key={item.id}
@@ -70,18 +38,34 @@ export default function Roster() {
             aria-selected={i === index}
             aria-controls="project-panel"
             tabIndex={i === index ? 0 : -1}
-            className="card"
-            style={{ '--role': roles[item.role].color }}
             onClick={() => setIndex(i)}
           >
-            <span className="card-face">
-              <RoleIcon role={item.role} />
-              <span className="card-code">{item.code}</span>
-              <span className="card-title">{item.title}</span>
-            </span>
+            <span className="planet" style={planetStyle(item.planet)} />
+            <span>{item.title}</span>
           </button>
         ))}
       </div>
+
+      <article key={project.id} className="detail" id="project-panel" role="tabpanel" aria-labelledby={`tab-${project.id}`}>
+        <span className="planet planet-large" style={planetStyle(project.planet)} aria-hidden="true" />
+        <div>
+          <h3>{project.title}</h3>
+          <p className="meta"><span>{project.period}</span><span>{project.team}</span></p>
+          <p>{project.summary}</p>
+          <h4>담당한 일</h4>
+          <ul className="duties">
+            {project.duties.map((text) => <li key={text}>{text}</li>)}
+          </ul>
+          <ul className="stack" aria-label="사용 기술">
+            {project.stack.map((item) => <li key={item}>{item}</li>)}
+          </ul>
+          <div className="actions" aria-label="GitHub 저장소">
+            {project.links.map((link) => (
+              <a key={link.url} className="btn" href={link.url} target="_blank" rel="noreferrer">{link.label}</a>
+            ))}
+          </div>
+        </div>
+      </article>
     </section>
   )
 }

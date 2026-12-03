@@ -15,12 +15,12 @@ export default function Contact() {
 
   return (
     <section id="contact" className="contact">
-      <h2>팀에 합류할 준비 완료</h2>
+      <h2>교신을 기다립니다</h2>
       <p className="contact-email">{profile.email}</p>
       <div className="actions">
-        <a className="btn btn-primary" href={`mailto:${profile.email}`}><span>메일 보내기</span></a>
-        <button className="btn" type="button" onClick={copyEmail}><span>주소 복사</span></button>
-        <a className="btn" href={profile.github} target="_blank" rel="noreferrer"><span>GitHub</span></a>
+        <a className="btn btn-primary" href={`mailto:${profile.email}`}>메일 보내기</a>
+        <button className="btn" type="button" onClick={copyEmail}>주소 복사</button>
+        <a className="btn" href={profile.github} target="_blank" rel="noreferrer">GitHub</a>
       </div>
       <p className="status" role="status">{status}</p>
     </section>
