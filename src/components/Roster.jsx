@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 import { projects } from '../data.js'
+import Media from './Media.jsx'
 
 const planetStyle = ([light, dark]) => ({ '--light': light, '--dark': dark })
 
@@ -65,6 +66,7 @@ export default function Roster() {
             ))}
           </div>
         </div>
+        {project.media && <Media groups={project.media} />}
       </article>
     </section>
   )

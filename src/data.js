@@ -17,6 +17,29 @@ export const strengths = [
   { title: '앱과 서버를 함께 보는 시선', text: 'API를 만들 때 호출하는 앱과 관리자 페이지가 어떻게 쓸지를 먼저 생각합니다.' },
 ]
 
+// 바로북 화면과 영상은 public/projects/barobook/ 에 있습니다. (회원 정보는 가린 상태)
+const baro = (file) => `./projects/barobook/${file}`
+const shot = (file, caption) => ({ src: baro(`${file}.webp`), caption })
+
+const barobookMedia = [
+  {
+    title: '모바일 앱 (Flutter)',
+    type: 'phone',
+    video: { src: baro('app-demo.mp4'), poster: baro('app-demo-poster.webp') },
+    shots: [
+      shot('app-home', '홈'), shot('app-register', '책 등록 방법'), shot('app-search', '도서 검색'),
+      shot('app-barcode', '바코드 촬영'), shot('app-records', '나의 독서 기록'), shot('app-detail', '대여 도서 상세'),
+      shot('app-mypage', '마이페이지'), shot('app-goal', '독서 목표 설정'),
+    ],
+  },
+  {
+    title: '웹 (React)',
+    type: 'web',
+    video: { src: baro('web-demo.mp4'), poster: baro('web-demo-poster.webp') },
+    shots: [shot('web-landing', '소개 페이지'), shot('web-admin', '관리자 콘솔')],
+  },
+]
+
 export const projects = [
   {
     id: 'health',
@@ -40,6 +63,7 @@ export const projects = [
   },
   {
     id: 'book',
+    media: barobookMedia,
     title: '도서 관리 앱 바로북',
     planet: ['#a9d3e6', '#173a56'],
     period: '2026.10.13 – 10.23',

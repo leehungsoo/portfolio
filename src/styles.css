@@ -60,6 +60,29 @@ h2 { font-size: clamp(1.75rem, 4vw, 2.75rem); letter-spacing: .12em; text-align:
 .duties { list-style: disc; padding-left: 1.2em; color: var(--dust); text-align: left; }
 .detail .btn { min-height: 44px; padding: 0 20px; }
 
+/* 프로젝트 화면과 시연 영상 */
+.media { grid-column: 1 / -1; min-width: 0; width: 100%; text-align: left; }
+.media-group { border-top: 1px solid var(--line); padding: 28px 0; }
+.media-group h4 { margin: 0 0 20px; font-size: 1.15rem; }
+.media video { display: block; width: 100%; height: auto; background: #000; border: 1px solid var(--line); }
+.media-phone .media-body { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 28px; align-items: start; }
+.media-phone video { aspect-ratio: 540 / 1110; }
+.media-web video { aspect-ratio: 16 / 9; margin-bottom: 20px; }
+.shots { display: grid; gap: 16px; }
+.media-phone .shots { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.media-web .shots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.shots button { width: 100%; border: 0; background: none; color: var(--dust); font-size: .8rem; text-align: center; }
+.shots button:hover { color: var(--star); }
+.shots img { display: block; width: 100%; height: auto; border: 1px solid var(--line); margin-bottom: 6px; }
+.media-phone .shots img { aspect-ratio: 540 / 1110; }
+.media-web .shots img { aspect-ratio: 16 / 9; }
+.lightbox { margin: auto; padding: 16px; max-width: min(1100px, 96vw); max-height: 96vh; max-height: 96dvh; border: 1px solid var(--line); background: var(--hull); color: var(--star); text-align: center; }
+.lightbox::backdrop { background: rgb(0 0 0 / .85); }
+.lightbox img { display: block; margin: 0 auto; max-width: 100%; max-height: calc(96vh - 160px); max-height: calc(96dvh - 160px); }
+.lightbox figcaption { margin: 10px 0; color: var(--dust); }
+.lightbox-actions { display: flex; justify-content: center; gap: 10px; }
+body:has(.lightbox[open]) { overflow: hidden; }
+
 /* 소개 */
 .strengths { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
 .strengths li { border-top: 1px solid var(--line); padding-top: 20px; }
@@ -116,6 +139,10 @@ h2 { font-size: clamp(1.75rem, 4vw, 2.75rem); letter-spacing: .12em; text-align:
   .planet-large { width: 150px; height: 150px; }
   .stack, .meta, .detail .actions { justify-content: center; }
   .strengths { grid-template-columns: 1fr; gap: 24px; }
+  .media-phone .media-body { grid-template-columns: 1fr; justify-items: center; }
+  .media-phone video { max-width: 260px; }
+  .media-phone .shots { grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+  .media-web .shots { grid-template-columns: 1fr; }
   .rows > div { grid-template-columns: 1fr; gap: 18px; padding: 24px 0; }
   .rows h3 { text-align: center; }
   .gear { display: flex; flex-wrap: wrap; justify-content: center; gap: 22px 0; }
