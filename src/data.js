@@ -40,9 +40,51 @@ const barobookMedia = [
   },
 ]
 
+// 건강·안전 관리자 페이지 (주소와 로그인 입력칸은 가린 상태)
+const healthMedia = [
+  {
+    title: '관리자 웹 (React)',
+    type: 'web',
+    video: { src: './projects/health/web-demo.mp4', poster: './projects/health/web-demo-poster.webp' },
+    shots: [
+      { src: './projects/health/web-login.webp', caption: '관리자 로그인' },
+      { src: './projects/health/web-dashboard.webp', caption: '통합 대시보드' },
+      { src: './projects/health/web-map.webp', caption: '근로자 실시간 위치' },
+    ],
+  },
+  {
+    title: '모바일 앱 (Flutter)',
+    type: 'phone',
+    video: { src: './projects/health/app-demo.mp4', poster: './projects/health/app-demo-poster.webp' },
+    shots: [
+      { src: './projects/health/app-home.webp', caption: '근무 대기 홈' },
+      { src: './projects/health/app-measure.webp', caption: '워치 건강 측정' },
+      { src: './projects/health/app-working.webp', caption: '근무 중 생체 데이터' },
+      { src: './projects/health/app-alert.webp', caption: '건강 안전 알림' },
+    ],
+  },
+  {
+    title: 'Wear OS 앱 (Kotlin)',
+    type: 'watch',
+    shots: [
+      { src: './projects/health/watch-perm-heart.webp', caption: '심박 측정 권한 안내' },
+      { src: './projects/health/watch-sys-heart.webp', caption: '심박수 접근 허용' },
+      { src: './projects/health/watch-perm-activity.webp', caption: '활동 인식 권한 안내' },
+      { src: './projects/health/watch-sys-activity.webp', caption: '신체 활동 접근 허용' },
+      { src: './projects/health/watch-perm-background.webp', caption: '백그라운드 측정 안내' },
+      { src: './projects/health/watch-sys-background.webp', caption: '백그라운드 접근 선택' },
+      { src: './projects/health/watch-sensors.webp', caption: '측정 가능 항목' },
+      { src: './projects/health/watch-connected.webp', caption: '휴대폰 연결 완료' },
+      { src: './projects/health/watch-waiting.webp', caption: '근무 시작 대기' },
+      { src: './projects/health/watch-measuring.webp', caption: '심박 측정 중' },
+    ],
+  },
+]
+
 export const projects = [
   {
     id: 'health',
+    media: healthMedia,
     title: '시니어 건강·안전 관제',
     planet: ['#e8c08a', '#5a3218'],
     period: '2026.11.02 – 11.27',

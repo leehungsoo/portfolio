@@ -28,9 +28,11 @@ export default function Media({ groups }) {
         <section key={group.title} className={`media-group media-${group.type}`}>
           <h4>{group.title}</h4>
           <div className="media-body">
-            <video controls muted playsInline preload="none" poster={group.video.poster} aria-label={`${group.title} 시연 영상`}>
-              <source src={group.video.src} type="video/mp4" />
-            </video>
+            {group.video && (
+              <video controls muted playsInline preload="none" poster={group.video.poster} aria-label={`${group.title} 시연 영상`}>
+                <source src={group.video.src} type="video/mp4" />
+              </video>
+            )}
             <ul className="shots">
               {group.shots.map((shot, s) => (
                 <li key={shot.src}>
