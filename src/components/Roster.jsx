@@ -1,8 +1,9 @@
 import { useRef, useState } from 'react'
 import { projects } from '../data.js'
 import Media from './Media.jsx'
+import Planet from './Planet.jsx'
 
-const planetStyle = ([light, dark]) => ({ '--light': light, '--dark': dark })
+const planetStyle = ([light]) => ({ '--light': light })
 
 export default function Roster() {
   const [index, setIndex] = useState(0)
@@ -41,14 +42,14 @@ export default function Roster() {
             tabIndex={i === index ? 0 : -1}
             onClick={() => setIndex(i)}
           >
-            <span className="planet" style={planetStyle(item.planet)} />
+            <span className="planet-wrap" style={planetStyle(item.planet)}><Planet kind={item.planetKind} colors={item.planet} /></span>
             <span>{item.title}</span>
           </button>
         ))}
       </div>
 
       <article key={project.id} className="detail" id="project-panel" role="tabpanel" aria-labelledby={`tab-${project.id}`}>
-        <span className="planet planet-large" style={planetStyle(project.planet)} aria-hidden="true" />
+        <span className="planet-wrap planet-large" style={planetStyle(project.planet)} aria-hidden="true"><Planet kind={project.planetKind} colors={project.planet} /></span>
         <div>
           <h3>{project.title}</h3>
           <p className="meta"><span>{project.period}</span><span>{project.team}</span></p>
