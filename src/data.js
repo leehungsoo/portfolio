@@ -41,6 +41,36 @@ const barobookMedia = [
 ]
 
 // 건강·안전 관리자 페이지 (주소와 로그인 입력칸은 가린 상태)
+const restayMedia = [
+  {
+    title: '사용자 사이트',
+    type: 'web',
+    video: { src: './projects/restay/site-demo.mp4', poster: './projects/restay/site-demo-poster.webp' },
+    shots: [
+      { src: './projects/restay/site-main.webp', caption: '메인' },
+      { src: './projects/restay/site-facilities.webp', caption: '부대시설' },
+      { src: './projects/restay/site-rooms.webp', caption: '숙소 안내' },
+      { src: './projects/restay/site-room-detail.webp', caption: '숙소 상세' },
+      { src: './projects/restay/site-reserve.webp', caption: '실시간 예약' },
+      { src: './projects/restay/site-qna.webp', caption: 'Q&A 문의 목록' },
+      { src: './projects/restay/site-qna-detail.webp', caption: 'Q&A 답변 확인' },
+      { src: './projects/restay/site-login.webp', caption: '로그인' },
+    ],
+  },
+  {
+    title: '관리자 페이지',
+    type: 'web',
+    shots: [
+      { src: './projects/restay/admin-login.webp', caption: '관리자 로그인' },
+      { src: './projects/restay/admin-members.webp', caption: '회원 관리' },
+      { src: './projects/restay/admin-rooms.webp', caption: '숙소 목록' },
+      { src: './projects/restay/admin-reservations.webp', caption: '전체 예약 현황' },
+      { src: './projects/restay/admin-qna.webp', caption: 'Q&A 문의 목록' },
+      { src: './projects/restay/admin-qna-reply.webp', caption: 'Q&A 답글 작성' },
+    ],
+  },
+]
+
 const healthMedia = [
   {
     title: '관리자 웹 (React)',
@@ -125,6 +155,7 @@ export const projects = [
   },
   {
     id: 'restay',
+    media: restayMedia,
     title: '캠핑장 웹사이트 Restay',
     planet: ['#e9eef2', '#4b5866'],
     period: '2026.08.28 – 09.04',
